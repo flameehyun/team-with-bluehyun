@@ -143,20 +143,6 @@
     .sec-head h2 { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.03em; }
     .sec-head .hint { color: var(--muted); font-size: .9rem; }
 
-    /* 희망 역할 */
-    .role-body { padding: 12px 20px 14px; }
-    .role-body h2 { font-size: 1.05rem; font-weight: 800; letter-spacing: -0.02em; }
-    .roles { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
-    .roles li {
-      display: grid; gap: 0;
-      border: 1px solid var(--line); border-radius: 10px;
-      padding: 6px 12px; background: var(--bar);
-    }
-    .roles li.main { grid-column: 1 / -1; grid-template-columns: 112px 1fr; gap: 10px; align-items: baseline; border-color: var(--accent); background: var(--accent-soft); }
-    .roles b { font-size: .9rem; }
-    .roles span { font-size: .82rem; color: var(--muted); }
-    .roles li.main span { color: var(--accent-ink); }
-
     /* 펼침 카드 공통 */
     .cards { display: grid; gap: 8px; margin-top: 8px; }
     .card {
@@ -202,13 +188,6 @@
     .toggle:hover .chev { background: var(--bar); }
     .toggle[aria-expanded="true"] .chev { transform: rotate(180deg); background: var(--ink); color: #fff; border-color: var(--ink); }
 
-    /* 약점과 다짐 */
-    .known-body { padding: 12px 18px 14px; }
-    .known-body h2 { font-size: 1rem; font-weight: 800; letter-spacing: -0.02em; margin-top: 2px; }
-    .fix { font-size: .88rem; color: var(--muted); margin-top: 4px; }
-    .fix-tag { color: var(--ok); font-weight: 700; margin-right: 4px; }
-    .fix-tag.feat { color: var(--accent-ink); }
-    .fix + .fix { margin-top: 2px; }
     /* 장점 제목과 안내 문구를 한 줄에 */
     .sec-head { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 12px; }
     .sec-head .kicker { flex-basis: 100%; }
@@ -405,23 +384,14 @@
         </div>
       </section>
 
-      <!-- 약점과 다짐 -->
-      <section class="window known" aria-labelledby="known-title">
-        <div class="known-body">
-          <p class="kicker">// KNOWN ISSUE &amp; COMMIT</p>
-          <h2 id="known-title">약점은 솔직하게, 다짐은 확실하게</h2>
-          <p class="fix"><span class="mono fix-tag">fix:</span> 준비가 짧으면 전달력이 아쉬울 수 있지만, 캡스톤 발표를 전담했듯 대본 + 리허설로 해냅니다 💊</p>
-          <p class="fix"><span class="mono fix-tag feat">feat:</span> 캡스톤에서 회의록·격주 보고서를 썼듯, 입사 후에도 진행 상황을 먼저 기록하고 공유하겠습니다 📝</p>
-        </div>
-      </section>
 
-      <!-- 입사 후 계획 (펼쳐야 보임) -->
+      <!-- 입사 후 다짐 (펼쳐야 보임) -->
       <section class="card idea">
         <h2 class="inline">
           <button class="toggle" type="button" aria-expanded="false" aria-controls="detail-idea">
             <span class="num" aria-hidden="true">&gt;_</span>
             <span>
-              <span class="title">입사 후 이렇게 일하겠습니다<span class="tag-new">PLAN</span></span>
+              <span class="title">입사 후 다짐<span class="tag-new">COMMIT</span></span>
               <span class="sub">구축 · 기록 · 성장</span>
             </span>
             <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
@@ -430,24 +400,12 @@
         <div class="detail" id="detail-idea" hidden>
           <dl class="steps">
             <div><dt>구축</dt><dd>보안 솔루션을 직접 설정하고 운영하며 실무를 빠르게 익히기</dd></div>
-            <div><dt>기록</dt><dd>설정 변경과 대응 과정을 문서로 남겨 팀이 함께 볼 수 있게 하기</dd></div>
+            <div><dt>기록</dt><dd>캡스톤에서 회의록·격주 보고서를 썼듯, 설정 변경과 대응 과정을 먼저 기록하고 공유하기</dd></div>
             <div><dt>성장</dt><dd>부족한 부분은 일정표를 세워 채우기, SQLD를 세 번 만에 붙었듯 끝까지</dd></div>
           </dl>
         </div>
       </section>
 
-      <!-- 희망 직무 (맨 아래) -->
-      <section class="window" aria-labelledby="role-title">
-        <div class="role-body">
-          <p class="kicker">// ROLE · 목표: 보안 솔루션 엔지니어</p>
-          <h2 id="role-title">지원 직무에서 하고 싶은 일</h2>
-          <ul class="roles">
-            <li class="main"><b>보안 솔루션 구축</b><span>탐지 룰·관제 도구 설정과 운영</span></li>
-            <li><b>보안 점검</b><span>취약점 진단·대응</span></li>
-            <li><b>문서화</b><span>요구사항·설계서·보고서</span></li>
-          </ul>
-        </div>
-      </section>
     </div>
   </main>
 
