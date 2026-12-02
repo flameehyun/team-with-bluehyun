@@ -342,6 +342,19 @@
     .work-title { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
     .work-title .year { flex: 0 0 auto; font-size: .84rem; font-weight: 600; color: var(--muted); }
 
+    /* 이 페이지에 대해 */
+    .about-wrap { max-width: 1200px; margin: 0 auto; padding: 0 32px 32px; }
+    .about { border-top: 1px dashed #c7d1e3; padding-top: 12px; }
+    .about-h { font-size: inherit; }
+    .about-toggle { background: none; border: none; padding: 4px 0; font: inherit; font-size: .86rem; font-weight: 700; color: var(--muted); cursor: pointer; }
+    .about-toggle:hover { color: var(--accent-ink); }
+    .about-toggle[aria-expanded="true"] .chev-s { display: inline-block; transform: rotate(180deg); }
+    .about-dl { display: grid; gap: 6px; margin-top: 8px; font-size: .88rem; }
+    .about-dl > div { display: grid; grid-template-columns: 120px 1fr; gap: 12px; }
+    .about-dl dt { font-weight: 700; color: var(--ink); }
+    .about-dl dd { color: var(--muted); }
+    @media (max-width: 860px) { .about-wrap { padding: 0 16px 32px; } .about-dl > div { grid-template-columns: 1fr; gap: 0; } }
+
     /* ── 키보드 초점 표시 ──────────────────── */
     a:focus-visible, button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 
@@ -676,6 +689,22 @@
       </nav>
     </div>
   </main>
+
+  <footer class="about-wrap">
+    <section class="about" aria-labelledby="about-title">
+      <h2 id="about-title" class="about-h">
+        <button class="about-toggle" type="button" aria-expanded="false" aria-controls="about-body">이 페이지에 대해 <span class="chev-s" aria-hidden="true">▾</span></button>
+      </h2>
+      <div class="about-body" id="about-body" hidden>
+        <dl class="about-dl">
+          <div><dt>대상</dt><dd>보안 엔지니어를 채용하는 회사의 면접관</dd></div>
+          <div><dt>목적</dt><dd>포트폴리오와 지금까지 해 온 경험, 자기소개를 한곳에 모아 저를 종합적으로 보여 드리기 위해 만들었습니다.</dd></div>
+          <div><dt>공개한 정보</dt><dd>학력(대학교·전공·학점), 나이, 연락용 이메일, 경력·대외활동</dd></div>
+          <div><dt>공개하지 않은 정보</dt><dd>생년월일, 휴대폰 번호, 사는 곳, 초·중·고등학교, 신체 정보</dd></div>
+        </dl>
+      </div>
+    </section>
+  </footer>
 
   <script>
     document.querySelectorAll('button[aria-controls]').forEach(function (btn) {
