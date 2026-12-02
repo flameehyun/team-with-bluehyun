@@ -335,6 +335,10 @@
       .work > :not(.shot) { grid-column: 1; }
     }
 
+    .work .role-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .work .role-row .files-toggle { margin-top: 0; flex: 0 0 auto; }
+    .work .files { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); }
+
     /* ── 키보드 초점 표시 ──────────────────── */
     a:focus-visible, button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 
@@ -387,7 +391,7 @@
           </section>
           <section class="grp" aria-labelledby="g-edu">
             <h2 class="grp-title" id="g-edu">학력</h2>
-            <p class="grp-sub">배화여자대학교</p>
+            <p class="grp-sub">배화여자대학교 학사 · 2025년 2월 졸업</p>
             <ul class="rows">
               <li><span class="r-main">SW보안융합학과</span><span class="badge">학점 3.94 / 4.5</span></li>
               <li><span class="r-main">전공심화 소프트웨어공학과</span><span class="badge">학점 4.03 / 4.5</span></li>
@@ -408,9 +412,9 @@
             <h2 class="grp-title" id="g-award">수상</h2>
             <ul class="awards">
               <li>우등상 <span class="meta">2025</span></li>
-              <li>캡스톤디자인 최우수상 · 인기상</li>
-              <li>현장실습 체험수기 최우수상</li>
-              <li>성적우수장학금 <span class="meta">2학년 1학기</span></li>
+              <li>캡스톤디자인 최우수상 · 인기상 <span class="meta">2023</span></li>
+              <li>현장실습 체험수기 최우수상 <span class="meta">2023</span></li>
+              <li>성적우수장학금 <span class="meta">2022</span></li>
             </ul>
           </section>
         </div>
@@ -518,6 +522,7 @@
             <img class="shot" src="images/work-kpass.jpg" alt="K-패스 카드 정보 화면 리디자인 전(As-is)과 후(To-be) 비교" width="800" height="273" loading="lazy">
             <span class="tool">Figma · 전공심화 졸업 프로젝트</span>
             <h3>K-패스 앱 UX 리디자인</h3>
+            <div class="role-row">
             <div class="role"><b>팀장</b><span class="bar" aria-hidden="true">|</span>
               <ul>
                 <li>메인 화면 구성 재배치</li>
@@ -527,6 +532,7 @@
               </ul>
             </div>
             <button class="files-toggle" type="button" aria-expanded="false" aria-controls="files-kpass">자료 보기 (4) <span class="chev-s" aria-hidden="true">▾</span></button>
+            </div>
             <ul class="files" id="files-kpass" hidden>
               <li><span class="kind">FIGMA</span><a href="https://www.figma.com/proto/99J14Ul4stdQY8Odm2CMPQ/K-%ED%8C%A8%EC%8A%A4?node-id=134-208&amp;p=f&amp;scaling=scale-down&amp;content-scaling=fixed&amp;page-id=0%3A1&amp;starting-point-node-id=134%3A208" target="_blank" rel="noopener noreferrer">프로토타입<span class="sr-only"> (새 창)</span></a></li>
               <li><span class="kind">PDF</span><a href="files/kpass-report.pdf" target="_blank" rel="noopener">최종 산출물<span class="sr-only"> (PDF, 새 창)</span></a></li>
@@ -538,6 +544,7 @@
             <img class="shot" src="images/work-capstone.jpg" alt="퍼스널 라이프 복지정책 메인 화면의 데스크톱·모바일 설계" width="800" height="342" loading="lazy">
             <span class="tool">캡스톤디자인 · 웹</span>
             <h3>퍼스널 라이프: 1인가구 복지정책 공유 웹사이트</h3>
+            <div class="role-row">
             <div class="role"><b>팀장</b><span class="bar" aria-hidden="true">|</span>
               <ul>
                 <li>일정·역할 분담</li>
@@ -547,6 +554,7 @@
               </ul>
             </div>
             <button class="files-toggle" type="button" aria-expanded="false" aria-controls="files-capstone">자료 보기 (4) <span class="chev-s" aria-hidden="true">▾</span></button>
+            </div>
             <ul class="files" id="files-capstone" hidden>
               <li><span class="kind">PDF</span><a href="files/capstone-proposal.pdf" target="_blank" rel="noopener">최종 제안서<span class="sr-only"> (PDF, 새 창)</span></a></li>
               <li><span class="kind">PDF</span><a href="files/capstone-requirements.pdf" target="_blank" rel="noopener">요구사항 명세서<span class="sr-only"> (PDF, 새 창)</span></a></li>
