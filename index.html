@@ -229,6 +229,8 @@
       border-radius: var(--radius); box-shadow: var(--shadow);
       padding: 14px 18px;
     }
+    .work .shot { width: 100%; height: 120px; object-fit: cover; object-position: center top; border-radius: 10px; border: 1px solid var(--line); background: var(--bar); margin-bottom: 4px; }
+    .work .role b { color: var(--ink); margin-right: 4px; }
     .work .tool { font-family: var(--mono); font-size: .72rem; font-weight: 700; color: var(--accent-ink); }
     .work h3 { font-size: 1.02rem; font-weight: 700; letter-spacing: -0.02em; }
     .work p { font-size: .86rem; color: var(--muted); }
@@ -238,6 +240,40 @@
       text-decoration: underline; text-underline-offset: 3px;
     }
     .work a:hover { color: var(--accent); }
+
+    .mail { color: var(--accent-ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+    .gpa { font-size: .8rem; font-weight: 600; color: var(--accent-ink); white-space: nowrap; }
+
+    /* 포트폴리오 자료 펼침 */
+    .files-toggle {
+      justify-self: start; margin-top: 6px;
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--bar); border: 1px solid var(--line); border-radius: 8px;
+      padding: 5px 10px; font: inherit; font-size: .84rem; font-weight: 700;
+      color: var(--accent-ink); cursor: pointer;
+    }
+    .files-toggle:hover { border-color: var(--accent); }
+    .files-toggle .chev-s { transition: transform .2s ease; display: inline-block; }
+    .files-toggle[aria-expanded="true"] .chev-s { transform: rotate(180deg); }
+    .files { list-style: none; display: grid; gap: 4px; margin-top: 6px; }
+    .files a { font-size: .86rem; font-weight: 600; color: var(--accent-ink); text-decoration: underline; text-underline-offset: 3px; }
+    .files a:hover { color: var(--accent); }
+    .files .kind { font-family: var(--mono); font-size: .68rem; font-weight: 700; color: var(--muted); margin-right: 6px; }
+
+    /* 자기소개서 */
+    .essay-more {
+      width: 100%;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      background: var(--card); border: 1px dashed #b9c5dc; border-radius: var(--radius);
+      padding: 12px; font: inherit; font-size: 1rem; font-weight: 700; color: var(--ink); cursor: pointer;
+    }
+    .essay-more:hover { border-color: var(--accent); color: var(--accent-ink); }
+    .essay-more .dots-3 { font-family: var(--mono); letter-spacing: .2em; color: var(--accent-ink); }
+    .essays { display: grid; gap: 8px; margin-top: 8px; }
+    .essay-body { padding: 0 22px 18px; }
+    .essay-body p { font-size: .92rem; line-height: 1.75; }
+    .essay-body p + p { margin-top: 10px; }
+    .essay-body .lead { font-weight: 700; color: var(--accent-ink); }
 
     /* ── 키보드 초점 표시 ──────────────────── */
     a:focus-visible, button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
@@ -283,8 +319,9 @@
 
         <dl class="info">
           <div><dt>학교</dt><dd>배화여자대학교</dd></div>
-          <div><dt>전공</dt><dd>SW보안융합학과 (현 소프트웨어공학과)</dd></div>
-          <div><dt>경력</dt><dd>LG U+ 인공지능팀 계약직 (데이터 라벨링·학습)<br>티사이언티픽 기술개발팀 현장실습</dd></div>
+          <div><dt>전공</dt><dd>SW보안융합학과 <span class="gpa">학점 3.94 / 4.5</span><br>전공심화 소프트웨어공학과 <span class="gpa">학점 4.03 / 4.5</span></dd></div>
+          <div><dt>경력</dt><dd>LG U+ 인공지능팀 데이터 라벨링 (3개월)<br>티사이언티픽 기술지원팀 인턴 (현장실습, 2개월)</dd></div>
+          <div><dt>이메일</dt><dd><a class="mail" href="mailto:popo0105@naver.com">popo0105@naver.com</a></dd></div>
           <div>
             <dt>자격증</dt>
             <dd class="chips"><span class="chip">SQLD</span><span class="chip">정보처리기사 필기</span><span class="chip">운전면허 2종 보통(자동)</span></dd>
@@ -294,6 +331,7 @@
             <dt>수상</dt>
             <dd>
               <ul class="awards">
+                <li>우등상 (2025, 우수 학생 졸업)</li>
                 <li>캡스톤디자인 최우수상 · 인기상</li>
                 <li>현장실습 체험수기 최우수상</li>
               </ul>
@@ -395,20 +433,34 @@
         <div class="sec-head">
           <p class="kicker">// PORTFOLIO</p>
           <h2 id="works-title">포트폴리오</h2>
-          <p class="hint">작업 과정과 결과물은 블로그 글에서 볼 수 있습니다.</p>
+          <p class="hint">'자료 보기'를 누르면 파일 목록이 펼쳐지고, 파일을 누르면 새 창에서 열립니다.</p>
         </div>
         <div class="works">
           <article class="work">
-            <span class="tool">Figma</span>
+            <img class="shot" src="images/work-kpass.jpg" alt="K-패스 카드 정보 화면 리디자인 전(As-is)과 후(To-be) 비교" width="800" height="273" loading="lazy">
+            <span class="tool">Figma · 전공심화 졸업 프로젝트</span>
             <h3>K-패스 앱 UX 리디자인</h3>
-            <p>2인 팀 팀장 · 홈, 대중교통 이용내역 화면 리디자인과 발표</p>
-            <a href="https://blog.naver.com/popo0105/224288947905" target="_blank" rel="noopener noreferrer">작업물 보기<span class="sr-only"> (새 창)</span> ↗</a>
+            <p class="role"><b>팀장</b> 메인 화면 구성 재배치, 대중교통 환승 내역 기능 설계, 도표·시각화로 문제 정리, 발표 자료 총괄</p>
+            <button class="files-toggle" type="button" aria-expanded="false" aria-controls="files-kpass">자료 보기 (4) <span class="chev-s" aria-hidden="true">▾</span></button>
+            <ul class="files" id="files-kpass" hidden>
+              <li><span class="kind">FIGMA</span><a href="https://www.figma.com/proto/99J14Ul4stdQY8Odm2CMPQ/K-%ED%8C%A8%EC%8A%A4?node-id=134-208&amp;p=f&amp;scaling=scale-down&amp;content-scaling=fixed&amp;page-id=0%3A1&amp;starting-point-node-id=134%3A208" target="_blank" rel="noopener noreferrer">프로토타입<span class="sr-only"> (새 창)</span></a></li>
+              <li><span class="kind">PDF</span><a href="files/kpass-report.pdf" target="_blank" rel="noopener">최종 산출물<span class="sr-only"> (PDF, 새 창)</span></a></li>
+              <li><span class="kind">PDF</span><a href="files/kpass-presentation.pdf" target="_blank" rel="noopener">발표 자료<span class="sr-only"> (PDF, 새 창)</span></a></li>
+              <li><span class="kind">BLOG</span><a href="https://blog.naver.com/popo0105/224288947905" target="_blank" rel="noopener noreferrer">작업 기록<span class="sr-only"> (새 창)</span></a></li>
+            </ul>
           </article>
           <article class="work">
+            <img class="shot" src="images/work-capstone.jpg" alt="퍼스널 라이프 복지정책 메인 화면의 데스크톱·모바일 설계" width="800" height="342" loading="lazy">
             <span class="tool">캡스톤디자인 · 웹</span>
-            <h3>1인가구 복지정책 제공 웹사이트</h3>
-            <p>팀장 · 1년간 완성·호스팅 · 최우수상·인기상</p>
-            <a href="https://blog.naver.com/popo0105/223285505962" target="_blank" rel="noopener noreferrer">작업물 보기<span class="sr-only"> (새 창)</span> ↗</a>
+            <h3>퍼스널 라이프: 1인가구 복지정책 공유 웹사이트</h3>
+            <p class="role"><b>팀장</b> 일정·역할 분담, 개발·문서 작업, 회의록과 격주 보고서로 진행 관리 · 1년간 개발·호스팅, 최우수상·인기상</p>
+            <button class="files-toggle" type="button" aria-expanded="false" aria-controls="files-capstone">자료 보기 (4) <span class="chev-s" aria-hidden="true">▾</span></button>
+            <ul class="files" id="files-capstone" hidden>
+              <li><span class="kind">PDF</span><a href="files/capstone-proposal.pdf" target="_blank" rel="noopener">최종 제안서<span class="sr-only"> (PDF, 새 창)</span></a></li>
+              <li><span class="kind">PDF</span><a href="files/capstone-requirements.pdf" target="_blank" rel="noopener">요구사항 명세서<span class="sr-only"> (PDF, 새 창)</span></a></li>
+              <li><span class="kind">PDF</span><a href="files/capstone-design-spec.pdf" target="_blank" rel="noopener">설계 명세서<span class="sr-only"> (PDF, 새 창)</span></a></li>
+              <li><span class="kind">BLOG</span><a href="https://blog.naver.com/popo0105/223285505962" target="_blank" rel="noopener noreferrer">작업 기록<span class="sr-only"> (새 창)</span></a></li>
+            </ul>
           </article>
         </div>
       </section>
@@ -435,11 +487,93 @@
         </div>
       </section>
 
+
+      <!-- 자기소개서 (1번 클릭: 목록, 2번 클릭: 본문) -->
+      <section aria-labelledby="essay-title">
+        <h2 id="essay-title" class="inline">
+          <button class="essay-more" type="button" aria-expanded="false" aria-controls="essay-list">
+            <span class="dots-3" aria-hidden="true">···</span> 자기소개서 더 보기
+          </button>
+        </h2>
+        <div class="essays" id="essay-list" hidden>
+          <article class="card">
+            <h3>
+              <button class="toggle" type="button" aria-expanded="false" aria-controls="essay-1">
+                <span class="num" aria-hidden="true">Q1</span>
+                <span>
+                  <span class="title">자기소개</span>
+                  <span class="sub">계획을 세우고 끝까지 실천하는 사람</span>
+                </span>
+                <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+              </button>
+            </h3>
+            <div class="essay-body" id="essay-1" hidden>
+              <p class="lead">저는 계획적으로 목표를 설정하고 이를 실현하기 위해 꾸준히 노력하는 사람입니다.</p>
+              <p>중학생 시절부터 고등학교까지 야간 자율학습에 성실히 참여하며 제가 좋아하고 잘할 수 있는 분야를 탐색했습니다. 그 과정에서 컴퓨터 관련 학과 진학이라는 목표를 세웠고, 이를 이루기 위해 꾸준히 노력했습니다. 대학 진학 후에도 학기별·학년별 목표를 수립하고 실천하며 성장해 왔습니다. 그 결과 성적 우수 장학금을 수상하였으며, 다양한 교내 활동에 참여하며 목표를 향해 한 걸음씩 나아갈 수 있었습니다.</p>
+              <p>또한 다양한 경험을 통해 도전 정신과 책임감을 키웠습니다. 전공 동아리 단장을 맡아 활동을 기획하고 운영하였으며, 3학년 때는 캡스톤디자인 프로젝트 팀장으로서 팀원들과 협력하여 프로젝트를 성공적으로 수행했습니다. 이 과정에서 목표 달성을 위한 책임감과 원활한 소통의 중요성을 배울 수 있었습니다. 전공 외적으로도 한라산 등반, 마라톤, 걷기 대회 등 새로운 도전에 참여하며 끈기와 성취감을 경험하였고, 동물 보호 봉사, 플로깅, 취약계층 지원 활동 등을 통해 나눔의 가치와 공동체 의식을 배울 수 있었습니다.</p>
+              <p>저는 처음 접하는 일에도 두려워하지 않고 적극적으로 도전하며, 목표를 향해 끝까지 노력하는 끈기를 가지고 있습니다. 또한 다양한 경험을 통해 얻은 협업 능력과 책임감을 바탕으로 맡은 업무를 성실하게 수행하고자 합니다. 기본적인 시간 약속과 신뢰를 중요하게 생각하며, 항상 배우는 자세로 꾸준히 성장해 왔습니다. 이러한 태도를 바탕으로 보안 솔루션 엔지니어로서도 지속적으로 학습하며 전문성을 키우고, 회사와 함께 성장하는 엔지니어가 되고 싶습니다.</p>
+            </div>
+          </article>
+          <article class="card">
+            <h3>
+              <button class="toggle" type="button" aria-expanded="false" aria-controls="essay-2">
+                <span class="num" aria-hidden="true">Q2</span>
+                <span>
+                  <span class="title">장단점</span>
+                  <span class="sub">장점은 끈기와 꼼꼼함</span>
+                </span>
+                <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+              </button>
+            </h3>
+            <div class="essay-body" id="essay-2" hidden>
+              <p class="lead">저의 장점은 끈기와 꼼꼼함입니다.</p>
+              <p>문제가 발생했을 때 쉽게 포기하지 않고 원인을 찾기 위해 끝까지 탐구하는 성향이 있습니다. 전공 프로젝트를 진행하면서 예상하지 못한 오류가 발생했을 때 단순히 해결 방법을 찾는 데 그치지 않고 원인을 분석하며 문제를 해결하고자 노력했습니다. 이러한 경험을 통해 문제를 체계적으로 분석하고 해결하는 능력을 키울 수 있었습니다. 또한 맡은 업무는 정확하게 수행하기 위해 세부적인 부분까지 확인하는 습관이 있습니다. 프로젝트 수행 시 일정 관리와 결과물 검토를 꼼꼼하게 진행하며 오류를 최소화하고 완성도를 높이기 위해 노력했습니다. 이러한 성향은 작은 실수도 중요한 영향을 미칠 수 있는 보안 업무에 강점으로 활용될 수 있다고 생각합니다.</p>
+              <p>반면 단점은 업무의 완성도를 높이기 위해 세부적인 부분까지 신경 쓰다 보니 예상보다 많은 시간을 투자하는 경우가 있다는 점입니다. 이를 보완하기 위해 업무의 우선순위를 정하고 일정을 세분화하여 관리하는 습관을 기르고 있습니다. 그 결과 정해진 기한 내에 업무를 수행하면서도 품질을 유지할 수 있도록 개선해 나가고 있습니다.</p>
+            </div>
+          </article>
+          <article class="card">
+            <h3>
+              <button class="toggle" type="button" aria-expanded="false" aria-controls="essay-3">
+                <span class="num" aria-hidden="true">Q3</span>
+                <span>
+                  <span class="title">지원동기</span>
+                  <span class="sub">신뢰할 수 있는 디지털 환경을 만드는 보안 솔루션 엔지니어</span>
+                </span>
+                <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+              </button>
+            </h3>
+            <div class="essay-body" id="essay-3" hidden>
+              <p class="lead">보안 기술을 통해 사람들에게 안전하고 신뢰할 수 있는 디지털 환경을 제공하는 보안 솔루션 엔지니어가 되고 싶어 지원하게 되었습니다.</p>
+              <p>고등학교 2학년 때 컴퓨터에 대한 흥미를 갖게 되었고, 이를 계기로 컴퓨터 관련 학과에 진학하였습니다. 전공 수업과 프로젝트를 수행하며 시스템과 네트워크가 동작하는 원리를 학습하였고, 안정적인 서비스 운영을 위해 보안이 필수적이라는 점을 깨달았습니다. 특히 문제의 원인을 분석하고 해결하는 과정에 흥미를 느끼며 정보보안 분야에 관심을 갖게 되었습니다.</p>
+              <p>보안 솔루션 엔지니어는 다양한 환경에서 발생하는 문제를 분석하고 고객에게 적합한 해결 방안을 제공해야 하는 만큼 지속적인 학습과 원활한 소통 능력이 중요하다고 생각합니다. 저는 새로운 분야를 배우고 경험하며 성장하는 것을 좋아하며, 어떤 일이든 성실함과 책임감을 가지고 끝까지 수행하는 자세를 갖추고 있습니다. 한 브랜드에서 3년 동안 아르바이트를 하며 다양한 고객을 응대하고 예상치 못한 상황에 유연하게 대처하는 능력을 키웠으며, 이를 통해 상대방의 요구를 파악하고 문제를 해결하는 경험을 쌓을 수 있었습니다.</p>
+              <p>이러한 경험을 바탕으로 귀사의 보안 솔루션을 깊이 이해하고 전문성을 키워 고객에게 안정적인 서비스를 제공하는 보안 솔루션 엔지니어로 성장하고 싶습니다. 또한 지속적인 학습을 통해 변화하는 보안 환경에 대응하며 회사와 함께 성장하는 인재가 되겠습니다.</p>
+            </div>
+          </article>
+          <article class="card">
+            <h3>
+              <button class="toggle" type="button" aria-expanded="false" aria-controls="essay-4">
+                <span class="num" aria-hidden="true">Q4</span>
+                <span>
+                  <span class="title">입사 후 각오</span>
+                  <span class="sub">배우고 기록하며 끝까지 해내는 엔지니어</span>
+                </span>
+                <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
+              </button>
+            </h3>
+            <div class="essay-body" id="essay-4" hidden>
+              <p class="lead">저는 성실함과 책임감을 바탕으로 맡은 업무를 끝까지 수행하며 지속적으로 성장하는 인재가 되고자 합니다.</p>
+              <p>전공을 공부하며 문제를 분석하고 해결하는 과정에 흥미를 느꼈으며, 새로운 기술을 배우고 적용하는 것에 보람을 느껴왔습니다. 또한 꼼꼼한 성격을 바탕으로 작은 부분까지 확인하며 업무의 정확성을 높이기 위해 노력해 왔습니다. 이러한 강점은 보안 솔루션을 이해하고 운영하며 발생하는 문제를 분석하고 해결해야 하는 보안 솔루션 엔지니어 직무에도 도움이 될 것이라고 생각합니다.</p>
+              <p>저는 새로운 환경에 빠르게 적응하기 위해 적극적으로 질문하고, 배운 내용을 기록하며 체계적으로 습득하는 습관을 가지고 있습니다. 실제로 전공 외 분야의 아르바이트와 다양한 활동에서도 업무를 빠르게 익히고 책임감 있게 수행하여 정규직 전환 제안을 받은 경험이 있습니다. 이를 통해 새로운 분야에서도 꾸준히 배우고 성장할 수 있다는 자신감을 갖게 되었습니다.</p>
+              <p>입사 후에는 회사의 보안 솔루션과 관련 기술을 적극적으로 학습하며 전문성을 키우고, 맡은 업무를 성실하게 수행하는 엔지니어가 되겠습니다. 나아가 고객의 요구를 정확하게 이해하고 최적의 해결 방안을 제시할 수 있는 보안 솔루션 엔지니어로 성장하여 회사와 함께 발전하는 인재가 되고 싶습니다.</p>
+            </div>
+          </article>
+        </div>
+      </section>
     </div>
   </main>
 
   <script>
-    document.querySelectorAll('.toggle').forEach(function (btn) {
+    document.querySelectorAll('button[aria-controls]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         var expanded = btn.getAttribute('aria-expanded') === 'true';
         var detail = document.getElementById(btn.getAttribute('aria-controls'));
