@@ -276,6 +276,29 @@
     .essay-body p + p { margin-top: 10px; }
     .essay-body .lead { font-weight: 700; color: var(--accent-ink); }
 
+    /* 페이지 점 */
+    .pager { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+    .pager-bottom { justify-content: center; margin-top: 6px; }
+    .dot {
+      width: 12px; height: 12px; padding: 0; border-radius: 50%;
+      border: 2px solid var(--accent); background: var(--card); cursor: pointer;
+      transition: background .2s ease, transform .2s ease;
+    }
+    .dot:hover { transform: scale(1.2); }
+    .dot[aria-current="page"] { background: var(--accent); }
+    .pager-label { font-family: var(--mono); font-size: .72rem; font-weight: 700; color: var(--accent-ink); min-width: 64px; }
+    .page { display: grid; gap: 14px; }
+    .page[hidden] { display: none; }
+    .next-page {
+      justify-self: end;
+      background: none; border: 1px solid var(--line); border-radius: 999px;
+      padding: 6px 14px; font: inherit; font-size: .86rem; font-weight: 700;
+      color: var(--accent-ink); cursor: pointer;
+    }
+    .next-page:hover { border-color: var(--accent); background: var(--accent-soft); }
+    #page-2 .next-page { justify-self: start; }
+    .commit-steps { margin: 12px 0; }
+
     /* ── 키보드 초점 표시 ──────────────────── */
     a:focus-visible, button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 
@@ -345,6 +368,13 @@
     </div>
 
     <div class="right">
+      <nav class="pager pager-top" aria-label="페이지 이동">
+        <button class="dot" type="button" data-page="1" aria-label="1페이지: 소개와 포트폴리오" aria-current="page"></button>
+        <button class="dot" type="button" data-page="2" aria-label="2페이지: 자기소개서"></button>
+        <span class="pager-label" aria-hidden="true">소개</span>
+      </nav>
+
+      <div class="page" id="page-1">
 
       <!-- 장점 -->
       <section aria-labelledby="strengths-title">
@@ -467,40 +497,21 @@
         </div>
       </section>
 
-      <!-- 입사 후 다짐 (펼쳐야 보임) -->
-      <section class="card idea">
-        <h2 class="inline">
-          <button class="toggle" type="button" aria-expanded="false" aria-controls="detail-idea">
-            <span class="num" aria-hidden="true">&gt;_</span>
-            <span>
-              <span class="title">입사 후 다짐<span class="tag-new">COMMIT</span></span>
-              <span class="sub">고객사와 사용자가 신뢰할 수 있는 보안 엔지니어가 되겠습니다</span>
-            </span>
-            <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
-          </button>
-        </h2>
-        <div class="detail" id="detail-idea" hidden>
-          <dl class="steps">
-            <div><dt>목표</dt><dd>고객사와 사용자가 믿고 맡길 수 있는 보안 엔지니어</dd></div>
-            <div><dt>구축</dt><dd>보안 솔루션을 직접 설정하고 운영하며 실무를 빠르게 익히기</dd></div>
-            <div><dt>기록</dt><dd>캡스톤에서 회의록·격주 보고서를 썼듯, 설정 변경과 대응 과정을 먼저 기록하고 공유하기</dd></div>
-            <div><dt>성장</dt><dd>부족한 부분은 일정표를 세워 채우기, SQLD를 세 번 만에 붙었듯 끝까지</dd></div>
-          </dl>
-        </div>
-      </section>
+        <button class="next-page" type="button" data-page="2">자기소개서 보기 <span aria-hidden="true">→</span></button>
+      </div>
 
-
-      <!-- 자기소개서 (1번 클릭: 목록, 2번 클릭: 본문) -->
-      <section aria-labelledby="essay-title">
-        <h2 id="essay-title" class="inline">
-          <button class="essay-more" type="button" aria-expanded="false" aria-controls="essay-list">
-            <span class="dots-3" aria-hidden="true">···</span> 자기소개서 더 보기
-          </button>
-        </h2>
-        <div class="essays" id="essay-list" hidden>
+      <!-- 2페이지: 자기소개서 -->
+      <div class="page" id="page-2" hidden>
+        <section aria-labelledby="essay-title">
+          <div class="sec-head">
+            <p class="kicker">// COVER LETTER</p>
+            <h2 id="essay-title">자기소개서</h2>
+            <p class="hint">질문을 누르면 본문이 펼쳐집니다.</p>
+          </div>
+        <div class="essays" id="essay-list">
           <article class="card">
             <h3>
-              <button class="toggle" type="button" aria-expanded="false" aria-controls="essay-1">
+              <button class="toggle" type="button" aria-expanded="true" aria-controls="essay-1">
                 <span class="num" aria-hidden="true">Q1</span>
                 <span>
                   <span class="title">자기소개</span>
@@ -509,7 +520,7 @@
                 <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
               </button>
             </h3>
-            <div class="essay-body" id="essay-1" hidden>
+            <div class="essay-body" id="essay-1">
               <p class="lead">저는 계획적으로 목표를 설정하고 이를 실현하기 위해 꾸준히 노력하는 사람입니다.</p>
               <p>중학생 시절부터 고등학교까지 야간 자율학습에 성실히 참여하며 제가 좋아하고 잘할 수 있는 분야를 탐색했습니다. 그 과정에서 컴퓨터 관련 학과 진학이라는 목표를 세웠고, 이를 이루기 위해 꾸준히 노력했습니다. 대학 진학 후에도 학기별·학년별 목표를 수립하고 실천하며 성장해 왔습니다. 그 결과 성적 우수 장학금을 수상하였으며, 다양한 교내 활동에 참여하며 목표를 향해 한 걸음씩 나아갈 수 있었습니다.</p>
               <p>또한 다양한 경험을 통해 도전 정신과 책임감을 키웠습니다. 전공 동아리 단장을 맡아 활동을 기획하고 운영하였으며, 3학년 때는 캡스톤디자인 프로젝트 팀장으로서 팀원들과 협력하여 프로젝트를 성공적으로 수행했습니다. 이 과정에서 목표 달성을 위한 책임감과 원활한 소통의 중요성을 배울 수 있었습니다. 전공 외적으로도 한라산 등반, 마라톤, 걷기 대회 등 새로운 도전에 참여하며 끈기와 성취감을 경험하였고, 동물 보호 봉사, 플로깅, 취약계층 지원 활동 등을 통해 나눔의 가치와 공동체 의식을 배울 수 있었습니다.</p>
@@ -556,21 +567,34 @@
               <button class="toggle" type="button" aria-expanded="false" aria-controls="essay-4">
                 <span class="num" aria-hidden="true">Q4</span>
                 <span>
-                  <span class="title">입사 후 각오</span>
-                  <span class="sub">배우고 기록하며 끝까지 해내는 엔지니어</span>
+                  <span class="title">입사 후 다짐과 각오</span>
+                  <span class="sub">고객사와 사용자가 신뢰할 수 있는 보안 엔지니어가 되겠습니다</span>
                 </span>
                 <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
               </button>
             </h3>
             <div class="essay-body" id="essay-4" hidden>
-              <p class="lead">저는 성실함과 책임감을 바탕으로 맡은 업무를 끝까지 수행하며 지속적으로 성장하는 인재가 되고자 합니다.</p>
+              <p class="lead">고객사와 사용자가 신뢰할 수 있는 보안 엔지니어가 되겠습니다.</p>
+              <dl class="steps commit-steps">
+                <div><dt>구축</dt><dd>보안 솔루션을 직접 설정하고 운영하며 실무를 빠르게 익히기</dd></div>
+                <div><dt>기록</dt><dd>캡스톤에서 회의록·격주 보고서를 썼듯, 설정 변경과 대응 과정을 먼저 기록하고 공유하기</dd></div>
+                <div><dt>성장</dt><dd>부족한 부분은 일정표를 세워 채우기, SQLD를 세 번 만에 붙었듯 끝까지</dd></div>
+              </dl>
+              <p>저는 성실함과 책임감을 바탕으로 맡은 업무를 끝까지 수행하며 지속적으로 성장하는 인재가 되고자 합니다.</p>
               <p>전공을 공부하며 문제를 분석하고 해결하는 과정에 흥미를 느꼈으며, 새로운 기술을 배우고 적용하는 것에 보람을 느껴왔습니다. 또한 꼼꼼한 성격을 바탕으로 작은 부분까지 확인하며 업무의 정확성을 높이기 위해 노력해 왔습니다. 이러한 강점은 보안 솔루션을 이해하고 운영하며 발생하는 문제를 분석하고 해결해야 하는 보안 솔루션 엔지니어 직무에도 도움이 될 것이라고 생각합니다.</p>
               <p>저는 새로운 환경에 빠르게 적응하기 위해 적극적으로 질문하고, 배운 내용을 기록하며 체계적으로 습득하는 습관을 가지고 있습니다. 실제로 전공 외 분야의 아르바이트와 다양한 활동에서도 업무를 빠르게 익히고 책임감 있게 수행하여 정규직 전환 제안을 받은 경험이 있습니다. 이를 통해 새로운 분야에서도 꾸준히 배우고 성장할 수 있다는 자신감을 갖게 되었습니다.</p>
               <p>입사 후에는 회사의 보안 솔루션과 관련 기술을 적극적으로 학습하며 전문성을 키우고, 맡은 업무를 성실하게 수행하는 엔지니어가 되겠습니다. 나아가 고객의 요구를 정확하게 이해하고 최적의 해결 방안을 제시할 수 있는 보안 솔루션 엔지니어로 성장하여 회사와 함께 발전하는 인재가 되고 싶습니다.</p>
             </div>
           </article>
         </div>
-      </section>
+        </section>
+        <button class="next-page" type="button" data-page="1"><span aria-hidden="true">←</span> 소개로 돌아가기</button>
+      </div>
+      <nav class="pager pager-bottom" aria-label="페이지 이동">
+        <button class="dot" type="button" data-page="1" aria-label="1페이지: 소개와 포트폴리오" aria-current="page"></button>
+        <button class="dot" type="button" data-page="2" aria-label="2페이지: 자기소개서"></button>
+        <span class="pager-label" aria-hidden="true">소개</span>
+      </nav>
     </div>
   </main>
 
@@ -583,6 +607,28 @@
         detail.hidden = expanded;
       });
     });
+
+    var labels = { '1': '소개', '2': '자기소개서' };
+    function showPage(n, focus) {
+      document.getElementById('page-1').hidden = n !== '1';
+      document.getElementById('page-2').hidden = n !== '2';
+      document.querySelectorAll('.dot').forEach(function (d) {
+        if (d.dataset.page === n) d.setAttribute('aria-current', 'page');
+        else d.removeAttribute('aria-current');
+      });
+      document.querySelectorAll('.pager-label').forEach(function (l) { l.textContent = labels[n]; });
+      if (focus) {
+        history.replaceState(null, '', n === '2' ? '#cover-letter' : location.pathname + location.search);
+        var h = document.getElementById(n === '2' ? 'essay-title' : 'strengths-title');
+        h.setAttribute('tabindex', '-1');
+        h.focus({ preventScroll: true });
+        document.querySelector('.right').scrollIntoView({ block: 'start' });
+      }
+    }
+    document.querySelectorAll('[data-page]').forEach(function (b) {
+      b.addEventListener('click', function () { showPage(b.dataset.page, true); });
+    });
+    if (location.hash === '#cover-letter') showPage('2', false);
   </script>
 </body>
 </html>
