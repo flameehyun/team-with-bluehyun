@@ -286,7 +286,6 @@
     }
     .dot:hover { transform: scale(1.2); }
     .dot[aria-current="page"] { background: var(--accent); }
-    .pager-label { font-family: var(--mono); font-size: .72rem; font-weight: 700; color: var(--accent-ink); min-width: 64px; }
     .page { display: grid; gap: 14px; }
     .page[hidden] { display: none; }
     .next-page {
@@ -432,21 +431,22 @@
               <button class="toggle" type="button" aria-expanded="false" aria-controls="detail-3">
                 <span class="num" aria-hidden="true">03</span>
                 <span>
-                  <span class="title">지킬 것을 먼저 정하는, 보안 감각</span>
-                  <span class="sub">이 페이지가 직접 보여 주는 개인정보 공개 기준</span>
+                  <span class="title">고1부터 한 길로, 컴퓨터를 향한 진심</span>
+                  <span class="sub">고등학교 → SW보안융합학과 → 전공심화 → 지금까지 이어 온 열정</span>
                 </span>
                 <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span>
               </button>
             </h3>
             <div class="detail" id="detail-3" hidden>
               <dl class="steps">
-                <div><dt>상황</dt><dd>누구나 볼 수 있는 공개 웹페이지에 저를 소개해야 했어요</dd></div>
-                <div><dt>행동</dt><dd>본인 확인·사칭에 쓰일 수 있는 생년월일, 전화번호, 주소는 싣지 않았어요. 사진의 메타데이터를 지우고, 커밋 이메일은 noreply 주소로, 원본 이미지와 비밀값 파일은 .gitignore로 저장소에서 제외했어요</dd></div>
-                <div><dt>결과</dt><dd>커밋 기록에 개인 이메일 0건, 사진 메타데이터(EXIF) 0건, 원본 이미지·.env 파일 업로드 0건</dd></div>
+                <div><dt>고1</dt><dd>컴퓨터 분야로 가겠다고 마음먹고, 야간 자율학습을 빠지지 않으며 컴퓨터 관련 학과 진학을 준비했어요</dd></div>
+                <div><dt>대학</dt><dd>SW보안융합학과에 진학해 전공 동아리 단장, 캡스톤 팀장을 맡으며 학점 3.94로 졸업했어요</dd></div>
+                <div><dt>심화</dt><dd>더 깊이 배우고 싶어 전공심화 소프트웨어공학과에 진학해 학점 4.03, 우등상으로 졸업했어요</dd></div>
+                <div><dt>지금</dt><dd>졸업 후에도 SQLD, 정보처리기사 필기를 따고 부트캠프에서 배우며 보안 엔지니어를 향해 계속 나아가고 있어요</dd></div>
               </dl>
               <p class="proof">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg>
-                <span><strong>근거</strong> 이 페이지의 소스 코드, .gitignore, 커밋 기록 (GitHub 저장소에서 직접 확인 가능)</span>
+                <span><strong>근거</strong> 학점 3.94 · 4.03 · 우등상(2025) · SQLD(2024.06) · 정보처리기사 필기(2026.09)</span>
               </p>
             </div>
           </article>
@@ -587,7 +587,6 @@
       <nav class="pager pager-bottom" aria-label="페이지 이동">
         <button class="dot" type="button" data-page="1" aria-label="1페이지: 소개와 포트폴리오" aria-current="page"></button>
         <button class="dot" type="button" data-page="2" aria-label="2페이지: 자기소개서"></button>
-        <span class="pager-label" aria-hidden="true">소개</span>
       </nav>
     </div>
   </main>
@@ -602,7 +601,6 @@
       });
     });
 
-    var labels = { '1': '소개', '2': '자기소개서' };
     function showPage(n, focus) {
       document.getElementById('page-1').hidden = n !== '1';
       document.getElementById('page-2').hidden = n !== '2';
@@ -610,8 +608,7 @@
         if (d.dataset.page === n) d.setAttribute('aria-current', 'page');
         else d.removeAttribute('aria-current');
       });
-      document.querySelectorAll('.pager-label').forEach(function (l) { l.textContent = labels[n]; });
-      if (focus) {
+        if (focus) {
         history.replaceState(null, '', n === '2' ? '#cover-letter' : location.pathname + location.search);
         var h = document.getElementById(n === '2' ? 'essay-title' : 'strengths-title');
         h.setAttribute('tabindex', '-1');
