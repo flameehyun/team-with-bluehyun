@@ -44,6 +44,7 @@
       word-break: keep-all;
     }
     .mono { font-family: var(--mono); letter-spacing: 0; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
     .wrap {
       max-width: 1200px;
@@ -220,6 +221,24 @@
     .proof svg { flex: 0 0 auto; width: 16px; height: 16px; margin-top: 3px; color: var(--accent-ink); }
     .proof strong { color: var(--ink); }
 
+    /* 포트폴리오 */
+    .works { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .work {
+      display: grid; gap: 4px; align-content: start;
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: var(--radius); box-shadow: var(--shadow);
+      padding: 14px 18px;
+    }
+    .work .tool { font-family: var(--mono); font-size: .72rem; font-weight: 700; color: var(--accent-ink); }
+    .work h3 { font-size: 1.02rem; font-weight: 700; letter-spacing: -0.02em; }
+    .work p { font-size: .86rem; color: var(--muted); }
+    .work a {
+      justify-self: start; margin-top: 4px;
+      font-size: .86rem; font-weight: 700; color: var(--accent-ink);
+      text-decoration: underline; text-underline-offset: 3px;
+    }
+    .work a:hover { color: var(--accent); }
+
     /* ── 키보드 초점 표시 ──────────────────── */
     a:focus-visible, button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 
@@ -237,6 +256,7 @@
       .num { width: 38px; height: 38px; }
       .chev { width: 30px; height: 30px; }
       .detail { padding: 0 14px 16px; }
+      .works { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -255,7 +275,7 @@
           <div>
             <p class="status">보안 솔루션 엔지니어 지원</p>
             <h1 id="name">김수현</h1>
-            <p class="meta-line"><span>26살</span><span aria-hidden="true">·</span><span class="mbti">ESTJ</span></p>
+            <p class="meta-line"><span>26살 (2001년생)</span><span aria-hidden="true">·</span><span class="mbti">ESTJ</span></p>
           </div>
         </div>
 
@@ -369,6 +389,29 @@
         </div>
       </section>
 
+
+      <!-- 포트폴리오 -->
+      <section aria-labelledby="works-title">
+        <div class="sec-head">
+          <p class="kicker">// PORTFOLIO</p>
+          <h2 id="works-title">포트폴리오</h2>
+          <p class="hint">작업 과정과 결과물은 블로그 글에서 볼 수 있습니다.</p>
+        </div>
+        <div class="works">
+          <article class="work">
+            <span class="tool">Figma</span>
+            <h3>K-패스 앱 UX 리디자인</h3>
+            <p>2인 팀 팀장 · 홈, 대중교통 이용내역 화면 리디자인과 발표</p>
+            <a href="https://blog.naver.com/popo0105/224288947905" target="_blank" rel="noopener noreferrer">작업물 보기<span class="sr-only"> (새 창)</span> ↗</a>
+          </article>
+          <article class="work">
+            <span class="tool">캡스톤디자인 · 웹</span>
+            <h3>1인가구 복지정책 제공 웹사이트</h3>
+            <p>팀장 · 1년간 완성·호스팅 · 최우수상·인기상</p>
+            <a href="https://blog.naver.com/popo0105/223285505962" target="_blank" rel="noopener noreferrer">작업물 보기<span class="sr-only"> (새 창)</span> ↗</a>
+          </article>
+        </div>
+      </section>
 
       <!-- 입사 후 다짐 (펼쳐야 보임) -->
       <section class="card idea">
