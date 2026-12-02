@@ -328,7 +328,7 @@
     .work > :not(.shot) { grid-column: 2; }
     .work .role { display: grid; grid-template-columns: auto auto 1fr; gap: 6px; align-items: start; font-size: .86rem; margin-top: 2px; }
     .work .role b { color: var(--ink); margin: 0; }
-    .work .role .bar { color: var(--line); font-weight: 700; }
+    .work .role .bar { display: inline-block; width: 1px; height: 1em; margin-top: .3em; background: var(--line); }
     .work .role ul { list-style: none; display: grid; gap: 1px; color: var(--muted); }
     .work .role li::before { content: "· "; color: var(--accent); font-weight: 700; }
     .files[hidden] { display: none; }
@@ -580,7 +580,7 @@
             <span class="tool">Figma · 전공심화 졸업 프로젝트</span>
             <h3 class="work-title"><span>K-패스 앱 UX 리디자인</span><span class="year">2024</span></h3>
             <div class="role-row">
-            <div class="role"><b>팀장</b><span class="bar" aria-hidden="true">|</span>
+            <div class="role"><b>팀장</b><span class="bar" aria-hidden="true"></span>
               <ul>
                 <li>메인 화면 구성 재배치</li>
                 <li>대중교통 환승 내역 기능 설계</li>
@@ -602,7 +602,7 @@
             <span class="tool">캡스톤디자인 · 웹</span>
             <h3 class="work-title"><span>퍼스널 라이프: 1인가구 복지정책 공유 웹사이트</span><span class="year">2023</span></h3>
             <div class="role-row">
-            <div class="role"><b>팀장</b><span class="bar" aria-hidden="true">|</span>
+            <div class="role"><b>팀장</b><span class="bar" aria-hidden="true"></span>
               <ul>
                 <li>일정·역할 분담</li>
                 <li>요구사항 명세서·설계 명세서·기획서의 메인 화면 페이지 설계</li>
