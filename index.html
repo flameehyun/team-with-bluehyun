@@ -367,6 +367,8 @@
       padding: 1px 9px; cursor: pointer;
     }
     .motion-toggle:hover { color: var(--accent-ink); border-color: var(--accent); }
+    .motion-toggle:focus { outline: none; }
+    .motion-toggle:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
     .motion-toggle[aria-pressed="true"] { color: #fff; background: var(--ink); border-color: var(--ink); }
     .motion-toggle[aria-pressed="true"]::before { content: "✓ "; }
     html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after {
