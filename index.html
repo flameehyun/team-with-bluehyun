@@ -310,7 +310,7 @@
     .badge { flex: 0 0 auto; font-size: .76rem; font-weight: 700; color: var(--accent-ink); background: var(--accent-soft); padding: 1px 8px; border-radius: 999px; }
     .meta { flex: 0 0 auto; font-size: .8rem; font-weight: 500; color: var(--muted); }
     .awards li .meta { margin-left: 4px; }
-    .links { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 14px; }
+    .links { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 28px; }
     .links a { display: inline-flex; align-items: center; gap: 6px; font-size: .84rem; font-weight: 600; color: var(--accent-ink); text-decoration: none; }
     .links a:hover { text-decoration: underline; text-underline-offset: 3px; }
     .links svg { width: 16px; height: 16px; flex: 0 0 auto; }
@@ -338,6 +338,12 @@
     .work .role-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
     .work .role-row .files-toggle { margin-top: 0; flex: 0 0 auto; }
     .work .files { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--line); }
+
+    /* 사진 옆 이름 영역: 가운데 정렬, 위아래 간격 동일 */
+    .head > div { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; text-align: center; height: 100%; }
+    .head h1 { margin: 0; line-height: 1.1; }
+    .head .meta-line { margin: 0; justify-content: center; }
+    .head .status { margin: 0; }
 
     /* ── 키보드 초점 표시 ──────────────────── */
     a:focus-visible, button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
