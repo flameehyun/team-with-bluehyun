@@ -125,7 +125,7 @@
       border: 1px solid var(--line); background: var(--bar);
     }
     .awards { list-style: none; display: grid; gap: 2px; }
-    .awards li { display: flex; align-items: center; gap: 6px; font-weight: 600; }
+    .awards li { display: flex; align-items: center; gap: 6px; font-size: .92rem; font-weight: 600; }
     .awards li::before { content: "🏆"; font-size: .78rem; }
 
 
@@ -298,6 +298,23 @@
     #page-2 .next-page { justify-self: start; }
     .commit-steps { margin: 12px 0; }
 
+    /* 왼쪽 프로필 그룹 */
+    .groups { margin-top: 14px; display: grid; gap: 10px; }
+    .grp { border-top: 1px solid var(--line); padding-top: 10px; }
+    .grp-title { font-size: .78rem; font-weight: 800; letter-spacing: .02em; color: var(--accent-ink); margin-bottom: 6px; }
+    .grp-sub { font-size: .82rem; font-weight: 600; color: var(--muted); margin: -2px 0 4px; }
+    .rows { list-style: none; display: grid; gap: 4px; }
+    .rows li { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: .92rem; }
+    .r-main { font-weight: 600; }
+    .r-sub { margin-left: 6px; font-size: .84rem; color: var(--muted); }
+    .badge { flex: 0 0 auto; font-size: .76rem; font-weight: 700; color: var(--accent-ink); background: var(--accent-soft); padding: 1px 8px; border-radius: 999px; }
+    .meta { flex: 0 0 auto; font-size: .8rem; font-weight: 500; color: var(--muted); }
+    .awards li .meta { margin-left: 4px; }
+    .links { list-style: none; display: grid; gap: 4px; }
+    .links a { display: inline-flex; align-items: center; gap: 8px; font-size: .9rem; font-weight: 600; color: var(--accent-ink); text-decoration: none; }
+    .links a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .links svg { width: 16px; height: 16px; flex: 0 0 auto; }
+
     /* ── 키보드 초점 표시 ──────────────────── */
     a:focus-visible, button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 
@@ -340,29 +357,43 @@
 
         <p class="one-line">계획은 꼼꼼하게, 보안은 단단하게, 끝까지 해내고 기록으로 증명하는 보안 엔지니어 지망생.</p>
 
-        <dl class="info">
-          <div><dt>학교</dt><dd>배화여자대학교</dd></div>
-          <div><dt>전공</dt><dd>SW보안융합학과 <span class="gpa">학점 3.94 / 4.5</span><br>전공심화 소프트웨어공학과 <span class="gpa">학점 4.03 / 4.5</span></dd></div>
-          <div><dt>경력</dt><dd>LG U+ 인공지능팀 데이터 라벨링 (3개월)<br>티사이언티픽 기술지원팀 인턴 (현장실습, 2개월)</dd></div>
-          <div><dt>이메일</dt><dd><a class="mail" href="mailto:popo010517@gmail.com">popo010517@gmail.com</a></dd></div>
-          <div><dt>벨로그</dt><dd><a class="mail" href="https://velog.io/@flamee__hyun/posts" target="_blank" rel="noopener noreferrer">velog.io/@flamee__hyun<span class="sr-only"> (새 창)</span></a></dd></div>
-          <div>
-            <dt>자격증</dt>
-            <dd class="chips"><span class="chip">SQLD</span><span class="chip">정보처리기사 필기</span><span class="chip">운전면허 2종 보통(자동)</span></dd>
-          </div>
-          <div><dt>졸업작품</dt><dd>1인가구 복지 웹사이트 (팀장)</dd></div>
-          <div>
-            <dt>수상</dt>
-            <dd>
-              <ul class="awards">
-                <li>우등상 (2025, 우수 학생 졸업)</li>
-                <li>캡스톤디자인 최우수상 · 인기상</li>
-                <li>현장실습 체험수기 최우수상</li>
-                <li>성적우수장학금 (2학년 1학기)</li>
-              </ul>
-            </dd>
-          </div>
-        </dl>
+        <div class="groups">
+          <section class="grp" aria-labelledby="g-edu">
+            <h2 class="grp-title" id="g-edu">학력</h2>
+            <p class="grp-sub">배화여자대학교</p>
+            <ul class="rows">
+              <li><span class="r-main">SW보안융합학과</span><span class="badge">학점 3.94 / 4.5</span></li>
+              <li><span class="r-main">전공심화 소프트웨어공학과</span><span class="badge">학점 4.03 / 4.5</span></li>
+            </ul>
+          </section>
+          <section class="grp" aria-labelledby="g-work">
+            <h2 class="grp-title" id="g-work">경력</h2>
+            <ul class="rows">
+              <li><span><span class="r-main">LG U+ 인공지능팀</span><span class="r-sub">데이터 라벨링</span></span><span class="meta">3개월</span></li>
+              <li><span><span class="r-main">티사이언티픽 기술지원팀</span><span class="r-sub">인턴</span></span><span class="meta">2개월</span></li>
+            </ul>
+          </section>
+          <section class="grp" aria-labelledby="g-cert">
+            <h2 class="grp-title" id="g-cert">자격증</h2>
+            <p class="chips"><span class="chip">SQLD</span><span class="chip">정보처리기사 필기</span><span class="chip">운전면허 2종 보통</span></p>
+          </section>
+          <section class="grp" aria-labelledby="g-award">
+            <h2 class="grp-title" id="g-award">수상</h2>
+            <ul class="awards">
+              <li>우등상 <span class="meta">2025</span></li>
+              <li>캡스톤디자인 최우수상 · 인기상</li>
+              <li>현장실습 체험수기 최우수상</li>
+              <li>성적우수장학금 <span class="meta">2학년 1학기</span></li>
+            </ul>
+          </section>
+          <section class="grp" aria-labelledby="g-contact">
+            <h2 class="grp-title" id="g-contact">연락처</h2>
+            <ul class="links">
+              <li><a href="mailto:popo010517@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>popo010517@gmail.com</a></li>
+              <li><a href="https://velog.io/@flamee__hyun/posts" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>velog.io/@flamee__hyun<span class="sr-only"> (새 창)</span></a></li>
+            </ul>
+          </section>
+        </div>
       </div>
     </section>
     </div>
