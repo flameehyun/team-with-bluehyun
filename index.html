@@ -324,7 +324,7 @@
     /* 포트폴리오: 세로로 쌓고, 이미지 왼쪽 + 설명 오른쪽 */
     .works { grid-template-columns: 1fr; }
     .work { grid-template-columns: 260px 1fr; column-gap: 18px; align-items: start; }
-    .work .shot { grid-column: 1; grid-row: 1 / span 6; height: 170px; margin-bottom: 0; }
+    .work .shot { grid-column: 1; grid-row: 1 / span 6; height: auto; aspect-ratio: 1200 / 780; object-fit: contain; margin-bottom: 0; }
     .work > :not(.shot) { grid-column: 2; }
     .work .role { display: grid; grid-template-columns: auto auto 1fr; gap: 6px; align-items: start; font-size: .86rem; margin-top: 2px; }
     .work .role b { color: var(--ink); margin: 0; }
@@ -567,7 +567,7 @@
         </div>
         <div class="works">
           <article class="work">
-            <img class="shot" src="images/work-kpass.jpg" alt="K-패스 카드 정보 화면 리디자인 전(As-is)과 후(To-be) 비교" width="800" height="273" loading="lazy">
+            <img class="shot" src="images/work-kpass.jpg" alt="리디자인한 K-패스 앱 화면 3개: 홈, 카드 정보, 이용내역" width="1200" height="780" loading="lazy">
             <span class="tool">Figma · 전공심화 졸업 프로젝트</span>
             <h3 class="work-title"><span>K-패스 앱 UX 리디자인</span><span class="year">2024</span></h3>
             <div class="role-row">
@@ -589,7 +589,7 @@
             </ul>
           </article>
           <article class="work">
-            <img class="shot" src="images/work-capstone.jpg" alt="퍼스널 라이프 복지정책 메인 화면의 데스크톱·모바일 설계" width="800" height="342" loading="lazy">
+            <img class="shot" src="images/work-capstone.jpg" alt="퍼스널 라이프 웹사이트 메인 화면: 데스크톱과 모바일" width="1200" height="780" loading="lazy">
             <span class="tool">캡스톤디자인 · 웹</span>
             <h3 class="work-title"><span>퍼스널 라이프: 1인가구 복지정책 공유 웹사이트</span><span class="year">2023</span></h3>
             <div class="role-row">
