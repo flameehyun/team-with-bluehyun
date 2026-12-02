@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>김수현 | 보안 솔루션 엔지니어 지원자</title>
   <link rel="icon" href="data:,">
+  <script>
+    try { if (localStorage.getItem('reduceMotion') === '1') document.documentElement.classList.add('reduce-motion'); } catch (e) {}
+  </script>
   <meta name="description" content="정보보호 직무 면접관께 드리는 김수현의 자기소개 페이지">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -355,6 +358,25 @@
     .about-dl dd { color: var(--muted); }
     @media (max-width: 860px) { .about-wrap { padding: 0 16px 32px; } .about-dl > div { grid-template-columns: 1fr; gap: 0; } }
 
+    /* 움직임 끄기 버튼 */
+    .motion-toggle {
+      margin-left: auto;
+      font: inherit; font-family: var(--mono); font-size: .7rem; font-weight: 700;
+      color: var(--muted); background: var(--card);
+      border: 1px solid var(--line); border-radius: 999px;
+      padding: 1px 9px; cursor: pointer;
+    }
+    .motion-toggle:hover { color: var(--accent-ink); border-color: var(--accent); }
+    .motion-toggle[aria-pressed="true"] { color: #fff; background: var(--ink); border-color: var(--ink); }
+    .motion-toggle[aria-pressed="true"]::before { content: "✓ "; }
+    html.reduce-motion *, html.reduce-motion *::before, html.reduce-motion *::after {
+      transition: none !important; animation: none !important; scroll-behavior: auto !important;
+    }
+
+    /* 페이지 전환 페이드 */
+    .page:not([hidden]) { animation: pagefade .2s ease; }
+    @keyframes pagefade { from { opacity: 0; } to { opacity: 1; } }
+
     /* ── 키보드 초점 표시 ──────────────────── */
     a:focus-visible, button:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 
@@ -381,9 +403,10 @@
     <div class="left">
     <!-- 소개 -->
     <section class="intro window" aria-labelledby="name">
-      <div class="titlebar" aria-hidden="true">
-        <span class="dots"><i></i><i></i><i></i></span>
-        <span>~/kim-suhyun/profile</span>
+      <div class="titlebar">
+        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span aria-hidden="true">~/kim-suhyun/profile</span>
+        <button class="motion-toggle" type="button" aria-pressed="false" title="페이지의 애니메이션을 끄거나 켭니다">움직임 끄기</button>
       </div>
       <div class="intro-body">
         <div class="head">
@@ -735,6 +758,18 @@
       b.addEventListener('click', function () { showPage(b.dataset.page, true); });
     });
     if (location.hash === '#cover-letter') showPage('2', false);
+
+    var mt = document.querySelector('.motion-toggle');
+    var root = document.documentElement;
+    function setMotion(off, save) {
+      root.classList.toggle('reduce-motion', off);
+      mt.setAttribute('aria-pressed', String(off));
+      if (save) { try { localStorage.setItem('reduceMotion', off ? '1' : '0'); } catch (e) {} }
+    }
+    var saved = null;
+    try { saved = localStorage.getItem('reduceMotion'); } catch (e) {}
+    setMotion(saved === null ? window.matchMedia('(prefers-reduced-motion: reduce)').matches : saved === '1', false);
+    mt.addEventListener('click', function () { setMotion(mt.getAttribute('aria-pressed') !== 'true', true); });
   </script>
 </body>
 </html>
