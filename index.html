@@ -323,7 +323,7 @@
 
     /* 포트폴리오: 세로로 쌓고, 이미지 왼쪽 + 설명 오른쪽 */
     .works { grid-template-columns: 1fr; }
-    .work { grid-template-columns: 260px 1fr; column-gap: 18px; align-items: start; }
+    .work { grid-template-columns: 340px 1fr; column-gap: 20px; align-items: start; }
     .work .shot { grid-column: 1; grid-row: 1 / span 6; height: auto; aspect-ratio: 1200 / 780; object-fit: contain; margin-bottom: 0; }
     .work > :not(.shot) { grid-column: 2; }
     .work .role { display: grid; grid-template-columns: auto auto 1fr; gap: 6px; align-items: start; font-size: .86rem; margin-top: 2px; }
@@ -334,7 +334,7 @@
     .files[hidden] { display: none; }
     @media (max-width: 860px) {
       .work { grid-template-columns: 1fr; }
-      .work .shot { grid-row: auto; height: 150px; }
+      .work .shot { grid-row: auto; height: auto; width: 100%; }
       .work > :not(.shot) { grid-column: 1; }
     }
 
